@@ -60,6 +60,11 @@ WooCommerce's Store API enforces whole integer quantities in Cart and Checkout B
 
 Yes. Deleting the plugin from the WordPress dashboard removes the `cqsfw_settings` option from the database.
 
+== Screenshots ==
+
+1. The general settings page.
+2. The quantity selector showing the step choose by the administrator.
+
 == Changelog ==
 
 = 1.0.0 =
