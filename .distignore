@@ -1,0 +1,17 @@
+/.git
+/.github
+/.wordpress-org
+/.gitignore
+/.distignore
+/.editorconfig
+/.vscode
+/.idea
+/.DS_Store
+/Thumbs.db
+/README.md
+/composer.json
+/composer.lock
+/phpcs.xml
+/phpcs.xml.dist
+*.log
+*.zip
