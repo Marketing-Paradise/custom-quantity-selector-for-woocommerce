@@ -19,6 +19,7 @@ For example, setting a **quantity step** of `0.5` and a **minimum quantity** of 
 = Key Features =
 
 * Single native settings section under **WooCommerce > Settings > Products > Quantity**.
+* Per-product **Minimum quantity** override under **Product data > Inventory** (leave empty to inherit the global setting; variations inherit the parent product value).
 * Supports numbers greater than `0` with up to 2 decimal places for both step and minimum quantity.
 * Enables decimal quantities in WooCommerce product pages, variable products, shop loop "Add to cart" buttons, and the classic cart.
 * Full server-side validation on add-to-cart, cart updates, and checkout checks to prevent client-side HTML manipulation.
@@ -48,6 +49,10 @@ Navigate to **WooCommerce > Settings > Products > Quantity**, or click the **Set
 
 Valid quantities start at the configured **Minimum quantity** and increase by multiples of the **Quantity step**. For example, with a minimum of `1` and a step of `0.5`, valid values are `1`, `1.5`, `2`, `2.5`, etc.
 
+= Can I set a different minimum quantity for a specific product? =
+
+Yes. Edit the product and go to **Product data > Inventory** to set a custom **Minimum quantity** (greater than `0`, with up to 2 decimal places). This value overrides the global setting for that product. For variable products, the override is configured at the parent product level and automatically applies to all its variations. Leave the field empty to use the global setting.
+
 = Does this affect products marked as "Sold individually"? =
 
 No. Products configured with WooCommerce's **Sold individually** option keep their native single-unit behavior and are excluded from global step and minimum rules.
@@ -58,12 +63,13 @@ WooCommerce's Store API enforces whole integer quantities in Cart and Checkout B
 
 = Does the plugin delete its data when uninstalled? =
 
-Yes. Deleting the plugin from the WordPress dashboard removes the `cqsfw_settings` option from the database.
+Yes. Deleting the plugin from the WordPress dashboard removes the `cqsfw_settings` option and all `_cqsfw_min_quantity` product metadata from the database.
 
 == Screenshots ==
 
 1. The general settings page.
 2. The quantity selector showing the step chosen by the administrator.
+3. The per-product minimum quantity override
 
 == Changelog ==
 
