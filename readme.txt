@@ -63,7 +63,7 @@ Yes. Deleting the plugin from the WordPress dashboard removes the `cqsfw_setting
 == Screenshots ==
 
 1. The general settings page.
-2. The quantity selector showing the step choose by the administrator.
+2. The quantity selector showing the step chosen by the administrator.
 
 == Changelog ==
 
