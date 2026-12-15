@@ -2,9 +2,9 @@
 Contributors: marketingparadise
 Tags: woocommerce, quantity, step, minimum quantity
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -72,6 +72,9 @@ Yes. Deleting the plugin from the WordPress dashboard removes the `cqsfw_setting
 3. The per-product minimum quantity override
 
 == Changelog ==
+
+= 1.0.1 =
+* Fix: Append the product's effective minimum quantity to non-AJAX "Add to cart" loop URLs so direct links and stores with AJAX add-to-cart disabled submit the required minimum instead of failing validation.
 
 = 1.0.0 =
 * Initial release.

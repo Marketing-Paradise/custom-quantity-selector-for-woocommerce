@@ -34,6 +34,7 @@ class CQSFW_Quantity {
 		add_filter( 'woocommerce_quantity_input_args', array( $this, 'filter_quantity_input_args' ), 10, 2 );
 		add_filter( 'woocommerce_available_variation', array( $this, 'filter_variation_quantity' ), 10, 3 );
 		add_filter( 'woocommerce_loop_add_to_cart_args', array( $this, 'filter_loop_add_to_cart_args' ), 10, 2 );
+		add_filter( 'woocommerce_product_add_to_cart_url', array( $this, 'filter_add_to_cart_url' ), 10, 2 );
 
 		// Conditional Store API filters when configured values are whole integers.
 		add_filter( 'woocommerce_store_api_product_quantity_minimum', array( $this, 'filter_store_api_minimum' ), 10, 3 );
@@ -133,6 +134,43 @@ class CQSFW_Quantity {
 		$args['quantity'] = CQSFW_Plugin::get_product_min_quantity( $product );
 
 		return $args;
+	}
+
+	/**
+	 * Append the effective minimum quantity to direct "Add to cart" URLs.
+	 *
+	 * Ensures non-AJAX shop loop buttons and direct links submit the required
+	 * minimum quantity instead of defaulting to 1.
+	 *
+	 * @since 1.0.1
+	 * @param string     $url     Add to cart URL.
+	 * @param WC_Product $product Product instance.
+	 * @return string
+	 */
+	public function filter_add_to_cart_url( $url, $product ) {
+		if ( ! $this->should_apply_to_product( $product ) ) {
+			return $url;
+		}
+
+		if ( ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+			return $url;
+		}
+
+		$query = wp_parse_url( $url, PHP_URL_QUERY );
+
+		if ( empty( $query ) ) {
+			return $url;
+		}
+
+		wp_parse_str( $query, $query_args );
+
+		if ( ! isset( $query_args['add-to-cart'] ) ) {
+			return $url;
+		}
+
+		$min_quantity = CQSFW_Plugin::get_product_min_quantity( $product );
+
+		return add_query_arg( 'quantity', rawurlencode( (string) $min_quantity ), $url );
 	}
 
 	/**

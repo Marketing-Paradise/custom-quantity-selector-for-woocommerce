@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Custom Quantity Selector for WooCommerce
  * Description:       Configure a global custom quantity step and minimum quantity for WooCommerce products.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Marketing Paradise, Rafael Martín - Górriz Trillo
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! defined( 'CQSFW_VERSION' ) ) {
-	define( 'CQSFW_VERSION', '1.0.0' );
+	define( 'CQSFW_VERSION', '1.0.1' );
 }
 
 if ( ! defined( 'CQSFW_PLUGIN_FILE' ) ) {
